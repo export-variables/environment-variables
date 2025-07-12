@@ -1,0 +1,27 @@
+name: 'Export Environment Variables (Docker)'
+description: 'Fetches environment variables from GitHub environments using gh CLI in a Docker container.'
+author: 'Your Name'
+inputs:
+  environments:
+    description: 'Comma-separated list of environment names (default: all)'
+    required: false
+  github_token:
+    description: 'GitHub token (optional)'
+    required: false
+  repository:
+    description: 'Repository name (optional)'
+    required: false
+  output_format:
+    description: 'Output format: csv, json, or env (optional)'
+    required: false
+runs:
+  using: 'docker'
+  image: 'Dockerfile'
+  args:
+    - ${{ inputs.environments }}
+    - ${{ inputs.github_token }}
+    - ${{ inputs.repository }}
+    - ${{ inputs.output_format }}
+branding:
+  icon: 'terminal'
+  color: 'blue'
