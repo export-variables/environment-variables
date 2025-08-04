@@ -1,0 +1,21 @@
+{
+  "name": "export-github-env-vars",
+  "version": "1.0.0",
+  "description": "GitHub Action to fetch environment variables from GitHub environments using gh CLI and output in various formats.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "npx esbuild src/index.js --bundle --platform=node --outfile=dist/index.js",
+    "prepare": "npm run build"
+  },
+  "keywords": ["github", "action", "environment", "variables", "gh-cli"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^1.10.0",
+    "@actions/github": "^5.1.1",
+    "csv-writer": "^1.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.20.0"
+  }
+}

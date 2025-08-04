@@ -1,0 +1,22 @@
+name: 'Export Environment Variables'
+description: 'Fetches environment variables from GitHub environments and outputs them in various formats.'
+author: 'Your Name'
+inputs:
+  environments:
+    description: 'Comma-separated list of environment names (default: all)'
+    required: false
+  github_token:
+    description: 'GitHub token (optional)'
+    required: false
+  repository:
+    description: 'Repository name (optional)'
+    required: false
+  output_format:
+    description: 'Output format: csv, json, or env (optional)'
+    required: false
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
+branding:
+  icon: 'terminal'
+  color: 'blue'
